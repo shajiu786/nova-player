@@ -3,6 +3,9 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: NOVAPlayer/NOVAPlayer
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -11,4 +14,4 @@ jobs:
       - run: choco install innosetup --version=6.3.3 --allow-downgrade -y
       - run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\nova.iss'
       - uses: actions/upload-artifact@v4
-        with: { name: NOVAPlayer-Setup, path: dist/*.exe }
+        with: { name: NOVAPlayer-Setup, path: NOVAPlayer/NOVAPlayer/dist/*.exe }
